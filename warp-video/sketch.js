@@ -14,7 +14,7 @@ void main() {
   float warp = sin(t*vTexCoord.x + t*0.5*vTexCoord.y)*.2;
 
   if (length(abs(vTexCoord - .5 + warp)) > .3) {
-    gl_FragColor = vec4(vec3(0.), 1.);
+    gl_FragColor = vec4(vec3(1.), 1.);
   } else {
     gl_FragColor = texture2D(tex0, vTexCoord + warp);
   }
