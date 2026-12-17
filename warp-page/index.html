@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>warp a page</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/2.4.0/p5.js"></script>
+  <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      font-size: 40px;
+      font-family: sans-serif;
+    }
+
+    canvas {
+      position: fixed;
+      pointer-events: none;
+      top: 0;
+      width: 100vw;
+      /*display: none;*/
+      height: 100dvh;
+      /*border: solid 2px red;*/
+      /*mix-blend-mode: multiply;*/
+    }
+
+    canvas.capture {
+      display: none;
+    }
+
+    canvas.p5Canvas {
+      z-index: 1000;
+    }
+
+    body {
+      /*background: black;*/
+      /*height: 1000dvh;*/
+    }
+
+    section {
+      padding: 1rem;
+      max-width: 50ch;
+      margin: 0 auto;
+    }
+
+    h2 {
+      font-weight: normal;
+      font-size: 3rem;
+    }
+
+    p {
+      margin-block: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+  <section>
+    <h2>Just a test</h2>
+    <p>Lorem ipsum dolor, sit amet <a href="https://example.com">consectetur</a>, adipisicing elit. Consequatur quisquam ducimus, nobis. Amet incidunt velit iusto, aliquam porro magni modi animi dolor quidem sint tempora eaque voluptas? Dolores beatae, minus. Lorem ipsum dolor sit amet, consectetur adipisicing elit. Qui nemo non optio velit nisi, explicabo saepe ea eos, accusamus vel placeat ad autem repellendus deserunt laboriosam quis mollitia consequatur. At.</p>
+    <p>Lorem ipsum dolor, sit amet <a href="https://example.com">consectetur</a>, adipisicing elit. Consequatur quisquam ducimus, nobis. Amet incidunt velit iusto, aliquam porro magni modi animi dolor quidem sint tempora eaque voluptas? Dolores beatae, minus.</p>
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing, elit. Architecto cumque consectetur, alias pariatur explicabo illo repudiandae. Rem tempora odio cum, quisquam sint facere voluptate debitis sit, earum, laborum magni voluptatem. Lorem ipsum dolor sit amet consectetur adipisicing elit. Veritatis reiciendis natus sint quas nihil eligendi, laudantium ut porro atque magni hic voluptates! Itaque corporis impedit officia, odit dolorem rerum laudantium! Lorem ipsum dolor sit, amet consectetur, adipisicing elit. Natus quos debitis doloremque vel, perferendis, quidem, doloribus facere ratione hic voluptates fugiat, maiores blanditiis sapiente. Explicabo cum saepe libero dolore alias?</p>
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing, elit. Architecto cumque <a href="https://example.com">consectetur</a>, alias pariatur explicabo illo repudiandae. Rem tempora odio cum, quisquam sint facere voluptate debitis sit, earum, laborum magni voluptatem. Lorem ipsum dolor sit amet consectetur adipisicing elit. Veritatis reiciendis natus sint quas nihil eligendi, laudantium ut porro atque magni hic voluptates! Itaque corporis impedit officia, odit dolorem rerum laudantium! Lorem ipsum dolor sit, amet consectetur, adipisicing elit. Natus quos debitis doloremque vel, perferendis, quidem, doloribus facere ratione hic voluptates fugiat, maiores blanditiis sapiente. Explicabo cum saepe libero dolore alias?</p>
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing, elit. Architecto cumque consectetur, alias pariatur explicabo illo repudiandae. Rem tempora odio cum, quisquam sint facere voluptate debitis sit, earum, laborum magni voluptatem. Lorem ipsum dolor sit amet consectetur adipisicing elit. Veritatis reiciendis natus sint quas nihil eligendi, laudantium ut porro atque magni hic voluptates! Itaque corporis impedit officia, odit dolorem rerum laudantium! Lorem ipsum dolor sit, amet consectetur, adipisicing elit. Natus quos debitis doloremque vel, perferendis, quidem, doloribus facere ratione hic voluptates fugiat, maiores blanditiis sapiente. Explicabo cum saepe libero dolore alias?</p>
+    <p>Lorem ipsum dolor sit amet <a href="https://example.com">consectetur</a> adipisicing, elit. Architecto cumque consectetur, alias pariatur explicabo illo repudiandae. Rem tempora odio cum, quisquam sint facere voluptate debitis sit, earum, laborum magni voluptatem. Lorem ipsum dolor sit amet consectetur adipisicing elit. Veritatis reiciendis natus sint quas nihil eligendi, laudantium ut porro atque magni hic voluptates! Itaque corporis impedit officia, odit dolorem rerum laudantium! Lorem ipsum dolor sit, amet consectetur, adipisicing elit. Natus quos debitis doloremque vel, perferendis, quidem, doloribus facere ratione hic voluptates fugiat, maiores blanditiis sapiente. Explicabo cum saepe libero dolore alias?</p>
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing, elit. Architecto cumque consectetur, alias pariatur explicabo illo repudiandae. Rem tempora odio cum, quisquam sint facere voluptate debitis sit, earum, laborum magni voluptatem. Lorem ipsum dolor sit amet consectetur adipisicing elit. Veritatis reiciendis natus sint quas nihil eligendi, laudantium ut porro atque magni hic voluptates! Itaque corporis impedit officia, odit dolorem rerum laudantium! Lorem ipsum dolor sit, amet consectetur, adipisicing elit. Natus quos debitis doloremque vel, perferendis, quidem, doloribus facere ratione hic voluptates fugiat, maiores blanditiis sapiente. Explicabo cum saepe libero dolore alias?</p>
+  </section>
+  <script>
+    let captureImg
+    html2canvas(document.body).then(function(canvas) {
+      // canvas.classList.add('capture')
+      // document.querySelector('main').appendChild(canvas);
+      // captureCanvas = canvas
+
+      captureImg = createImage(canvas.width, canvas.height)
+      captureImg.drawingContext.drawImage(canvas, 0, 0)
+      captureImg.loadPixels()
+
+      // resizeCanvas(shot.width, shot.height)
+      // img = shotImg;
+    });
+  </script>
+  <script src="sketch.js"></script>
+</body>
+</html>
