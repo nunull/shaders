@@ -11,7 +11,7 @@ uniform float time;
 void main() {
   // float t = sin(time*0.01)*100.*0.08;
   float t = sin(time*3.1417*2.)*100.*0.08;
-  float warp = sin(t*vTexCoord.x + t*0.5*vTexCoord.y)*.3;
+  float warp = sin(t*vTexCoord.x + t*0.1*vTexCoord.y)*.12;
 
   // if (length(abs(vTexCoord - .5 + warp)) > .4) {
   //   gl_FragColor = vec4(vec3(0.8), 1.);
